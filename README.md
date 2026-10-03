@@ -9,7 +9,7 @@ Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API 
 ## Install
 
 ```sh
-git clone git@github.com:jaz-on/trackerwasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
+git clone git@github.com:jaz-on/TrAcKeRwAsHeR.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
 gnome-extensions enable trackerwasher@jaz-on
 ```
 
