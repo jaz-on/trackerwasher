@@ -60,7 +60,7 @@ export default class TrackerWasherExtension extends Extension {
         this._clipboard = St.Clipboard.get_default();
         this._selection = Shell.Global.get().get_display().get_selection();
 
-        this._indicator = new PanelMenu.Button(0.0, 'TrAcKeRwAsHeR', false);
+        this._indicator = new PanelMenu.Button(0.0, 'TrackerWasher', false);
         this._icon = new St.Icon({icon_name: 'edit-clear-symbolic', style_class: 'system-status-icon'});
         this._indicator.add_child(this._icon);
 

@@ -1,4 +1,4 @@
-# TrAcKeRwAsHeR
+# TrackerWasher
 
 GNOME Shell extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid`…) from links you copy. A Linux take on [TrackerZapper](https://github.com/rknightuk/TrackerZapper) by Robb Knight.
 
@@ -9,7 +9,7 @@ Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API 
 ## Install
 
 ```sh
-git clone git@github.com:jaz-on/TrAcKeRwAsHeR.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
+git clone git@github.com:jaz-on/TrackerWasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
 gnome-extensions enable trackerwasher@jaz-on
 ```
 
