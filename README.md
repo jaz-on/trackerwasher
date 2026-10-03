@@ -1,4 +1,4 @@
-# TrackerWasher
+# TrAcKeRwAsHeR
 
 GNOME Shell extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid`…) from links you copy. A Linux take on [TrackerZapper](https://github.com/rknightuk/TrackerZapper) by Robb Knight.
 
