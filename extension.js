@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Parameter list adapted from TrackerZapper © Robb Knight (MIT), see NOTICE.
 
+import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -73,7 +74,7 @@ export default class TrackerWasherExtension extends Extension {
         Main.panel.addToStatusArea('trackerwasher@jaz-on', this._indicator);
 
         this._ownerChangedId = this._selection.connect('owner-changed', (_sel, type) => {
-            if (type === 0) // Meta.SelectionType.SELECTION_CLIPBOARD
+            if (type === Meta.SelectionType.SELECTION_CLIPBOARD)
                 this._onClipboardChanged();
         });
     }

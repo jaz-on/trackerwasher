@@ -15,6 +15,10 @@ gnome-extensions enable trackerwasher@jaz-on
 
 On Wayland, log out and back in first so the Shell picks up the new extension.
 
+## Tests
+
+`tests/headless/run.sh` loads the extension in a throwaway headless GNOME Shell and checks the clipboard round-trip (needs `gnome-shell`; takes about a minute).
+
 ## License
 
 GPL-2.0-or-later. The list of tracking parameters comes from TrackerZapper (MIT), see [NOTICE](NOTICE).
