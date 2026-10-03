@@ -11,7 +11,15 @@ const CASES = [
     ['keep-legit', 'https://example.com/?reference=ok&page=2', 'https://example.com/?reference=ok&page=2'],
     ['plain-text', 'bonjour ?utm_source=x', 'bonjour ?utm_source=x'],
     ['fragment', 'https://example.com/a?utm_medium=m#top', 'https://example.com/a#top'],
+    // The panel switch is the first menu item; toggle() flips it and emits 'toggled'.
+    ['switch-off', 'https://example.com/?utm_source=x&id=3', 'https://example.com/?utm_source=x&id=3', toggleSwitch],
+    ['switch-on', 'https://example.com/?utm_source=x&id=3', 'https://example.com/?id=3', toggleSwitch],
 ];
+
+function toggleSwitch() {
+    const button = Main.panel.statusArea['trackerwasher@jaz-on'];
+    button.menu._getMenuItems()[0].toggle();
+}
 
 export default class T extends Extension {
     enable() {
@@ -37,7 +45,8 @@ export default class T extends Extension {
             Gio.File.new_for_path(OUT).replace_contents(JSON.stringify(r, null, 1), null, false, Gio.FileCreateFlags.NONE, null);
             return;
         }
-        const [name, input, expected] = CASES[i];
+        const [name, input, expected, before] = CASES[i];
+        before?.();
         const cb = St.Clipboard.get_default();
         cb.set_text(St.ClipboardType.CLIPBOARD, input);
         GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
