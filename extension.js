@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Parameter list adapted from TrackerZapper © Robb Knight (MIT), see NOTICE.
 
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
@@ -10,68 +9,31 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-// Parameter list from TrackerZapper (itself from newhouse/url-tracking-stripper).
-// Trailing "_" = prefix match, otherwise exact match: the original prefix-matched
-// everything, which also ate legit params such as "reference" or "cidr".
-const PREFIXES = [
-    'hsa_', 'matomo_', 'mc_', 'mtm_', 'ns_', 'piwik_', 'pk_', 'sr_', 'stm_',
-    'trk_', 'utm_', 'vero_',
-];
-const EXACT = new Set([
-    '_bta_c', '_bta_tid', '_ga', '_hsenc', '_hsmi', '_ke', '_openstat', 'cid',
-    'dm_i', 'ef_id', 'epik', 'fbclid', 'gclid', 'gclsrc', 'gdffi', 'gdfms',
-    'gdftrk', 'igshid', 'mkwid', 'msclkid', 'oly_anon_id', 'oly_enc_id', 'otc',
-    'pcrid', 'rb_clickid', 'redirect_log_mongo_id', 'redirect_mongo_id', 'ref',
-    's_kwcid', 'sb_referer_host', 'scrolla', 'soc_src', 'soc_trk', 'spm',
-    'srcid',
-]);
-
-const URL_RE = /https?:\/\/[^\s<>"']+/g;
-
-function isTracker(name) {
-    const n = name.toLowerCase();
-    return EXACT.has(n) || PREFIXES.some(p => n.startsWith(p));
-}
-
-function cleanUrl(url) {
-    const hashAt = url.indexOf('#');
-    const fragment = hashAt === -1 ? '' : url.slice(hashAt);
-    const beforeHash = hashAt === -1 ? url : url.slice(0, hashAt);
-    const qAt = beforeHash.indexOf('?');
-    if (qAt === -1)
-        return url;
-
-    const params = beforeHash.slice(qAt + 1).split('&');
-    // Raw string filtering keeps the remaining params byte-for-byte (no re-encoding).
-    const kept = params.filter(p => p !== '' && !isTracker(p.split('=')[0]));
-    if (kept.length === params.length)
-        return url;
-
-    const base = beforeHash.slice(0, qAt);
-    return base + (kept.length ? `?${kept.join('&')}` : '') + fragment;
-}
-
-export function cleanText(text) {
-    return text.replace(URL_RE, m => cleanUrl(m));
-}
+import {cleanText} from './lib/clean.js';
 
 export default class TrackerWasherExtension extends Extension {
     enable() {
-        this._enabled = true;
+        // _active tracks the extension lifecycle (cleared in disable(), so in-flight
+        // clipboard callbacks stop); the panel switch lives in the "washing" setting.
+        this._active = true;
+        this._settings = this.getSettings();
         this._clipboard = St.Clipboard.get_default();
         this._selection = Shell.Global.get().get_display().get_selection();
 
-        this._indicator = new PanelMenu.Button(0.0, 'TrackerWasher', false);
+        const washing = this._settings.get_boolean('washing');
+        this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
         this._icon = new St.Icon({icon_name: 'edit-clear-symbolic', style_class: 'system-status-icon'});
+        this._icon.opacity = washing ? 255 : 110;
         this._indicator.add_child(this._icon);
 
-        this._toggle = new PopupMenu.PopupSwitchMenuItem('Zapping', true);
+        // Keep this switch the first menu item: tests/headless toggles it by index.
+        this._toggle = new PopupMenu.PopupSwitchMenuItem(this.gettext('Wash copied links'), washing);
         this._toggle.connect('toggled', (_item, state) => {
-            this._enabled = state;
+            this._settings.set_boolean('washing', state);
             this._icon.opacity = state ? 255 : 110;
         });
         this._indicator.menu.addMenuItem(this._toggle);
-        Main.panel.addToStatusArea('trackerwasher@jaz-on', this._indicator);
+        Main.panel.addToStatusArea(this.uuid, this._indicator);
 
         this._ownerChangedId = this._selection.connect('owner-changed', (_sel, type) => {
             if (type === Meta.SelectionType.SELECTION_CLIPBOARD)
@@ -80,6 +42,7 @@ export default class TrackerWasherExtension extends Extension {
     }
 
     disable() {
+        this._active = false;
         if (this._ownerChangedId) {
             this._selection.disconnect(this._ownerChangedId);
             this._ownerChangedId = null;
@@ -90,13 +53,15 @@ export default class TrackerWasherExtension extends Extension {
         this._toggle = null;
         this._clipboard = null;
         this._selection = null;
+        this._settings = null;
     }
 
     _onClipboardChanged() {
-        if (!this._enabled)
+        if (!this._settings.get_boolean('washing'))
             return;
         this._clipboard.get_text(St.ClipboardType.CLIPBOARD, (_clip, text) => {
-            if (!this._enabled || !text || !text.startsWith('http'))
+            // The extension may have been disabled while the async read was in flight.
+            if (!this._active || !text || !text.startsWith('http'))
                 return;
             const cleaned = cleanText(text);
             // Unchanged -> no re-copy, so our own set_text can't loop.

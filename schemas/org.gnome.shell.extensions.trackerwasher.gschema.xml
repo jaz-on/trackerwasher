@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.trackerwasher"
+          path="/org/gnome/shell/extensions/trackerwasher/">
+    <key name="washing" type="b">
+      <default>true</default>
+      <summary>Wash copied links</summary>
+      <description>When false, copied links are left untouched.</description>
+    </key>
+  </schema>
+</schemalist>

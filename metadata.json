@@ -3,5 +3,8 @@
   "name": "TrackerWasher",
   "description": "Strips tracking parameters (utm_*, fbclid, gclid…) from links you copy. Linux take on TrackerZapper by Robb Knight.",
   "shell-version": ["50"],
-  "version": 1
+  "version-name": "0.1.0",
+  "url": "https://github.com/jaz-on/TrackerWasher",
+  "settings-schema": "org.gnome.shell.extensions.trackerwasher",
+  "gettext-domain": "trackerwasher@jaz-on"
 }
