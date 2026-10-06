@@ -44,7 +44,7 @@ The headless run needs `gnome-shell` and takes about a minute.
 
 ## Rules
 
-`scripts/update-rules.sh` refreshes `data/clearurls.json` from ClearURLs/Rules (needs `curl` and `python3`). It keeps only each provider's URL pattern, parameter rules and exceptions, and drops ClearURLs' referral-marketing rules, raw rules, redirections and a couple of overly broad patterns, so that parameters like `ref` stay. The shortcut can be changed with `dconf-editor` (`/org/gnome/shell/extensions/trackerwasher/toggle-washing`).
+`scripts/update-rules.sh` refreshes `data/clearurls.json` from ClearURLs/Rules (needs `curl` and `python3`). It keeps only each provider's URL pattern, parameter rules and exceptions, and drops ClearURLs' referral-marketing rules, raw rules, redirections and a few overly broad patterns (and Amazon's `th`, which selects a product variant), so that parameters like `ref` stay. The shortcut can be changed with `dconf-editor` (`/org/gnome/shell/extensions/trackerwasher/toggle-washing`).
 
 ## Releases
 

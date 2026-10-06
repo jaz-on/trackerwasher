@@ -14,8 +14,9 @@ sha=$(curl -sf https://api.github.com/repos/ClearURLs/Rules/commits/master | pyt
 python3 - "$tmp" "$root/data/clearurls.json" "$sha" <<'PY'
 import json, sys
 src, out, sha = sys.argv[1:4]
-# Rules judged too broad for a clipboard tool (they match ordinary short parameter names).
-SKIP_RULES = {"(?:%3F)?[a-z]?mc", "(?:%3F)?__s"}
+# Rules judged too broad for a clipboard tool (they match ordinary short parameter names), or
+# that change what the page shows: "th" preselects an Amazon product variant (size, colour).
+SKIP_RULES = {"(?:%3F)?[a-z]?mc", "(?:%3F)?__s", "th"}
 providers = {}
 for name, p in json.load(open(src))["providers"].items():
     if p.get("completeProvider"):

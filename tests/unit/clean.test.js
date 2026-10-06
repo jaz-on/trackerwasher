@@ -65,6 +65,10 @@ test('per-domain: Amazon tracking, keeps the product', () => {
         'https://www.amazon.fr/dp/B000ABC?language=fr_FR');
 });
 
+test('per-domain: Amazon keeps "th" (variant selection)', () => {
+    assert.equal(withRules('https://www.amazon.fr/dp/B000ABC?th=1&qid=1'), 'https://www.amazon.fr/dp/B000ABC?th=1');
+});
+
 test('per-domain rules still keep cid, ref and otc', () => {
     const u = 'https://example.com/?cid=7&ref=main&otc=1';
     assert.equal(withRules(u), u);
