@@ -9,6 +9,14 @@ version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["versi
 zip="$out/$uuid-$version.zip"
 rm -f "$zip"
 cd "$root"
+# Translations: compile po/<lang>.po into locale/<lang>/LC_MESSAGES/<uuid>.mo (needs msgfmt,
+# from the gettext package). English is the source language and needs no catalog.
+rm -rf locale
+for po in po/*.po; do
+    lang=$(basename "$po" .po)
+    mkdir -p "locale/$lang/LC_MESSAGES"
+    msgfmt --check -o "locale/$lang/LC_MESSAGES/$uuid.mo" "$po"
+done
 # Schemas ship as XML: extensions.gnome.org compiles them on upload.
-zip -qr "$zip" extension.js metadata.json lib schemas/*.gschema.xml LICENSE NOTICE
+zip -qr "$zip" extension.js metadata.json lib locale schemas/*.gschema.xml LICENSE NOTICE
 echo "$zip"

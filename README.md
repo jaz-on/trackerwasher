@@ -4,7 +4,7 @@ GNOME Shell extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid
 
 Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example.com/?id=3`. A panel icon has a switch to turn washing off; the choice is remembered between sessions.
 
-Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
+Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Default language is English, French is included. Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
 
 ## Privacy
 
@@ -15,10 +15,19 @@ Everything happens locally, inside the Shell. The extension makes no network req
 ```sh
 git clone git@github.com:jaz-on/TrackerWasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on/schemas
+```
+
+For the French translation (optional, the interface is in English by default), build it from the clone with `scripts/pack.sh` and install the zip instead:
+
+```sh
+scripts/pack.sh /tmp
+gnome-extensions install --force /tmp/trackerwasher@jaz-on-0.1.0.zip
 gnome-extensions enable trackerwasher@jaz-on
 ```
 
 On Wayland, log out and back in first so the Shell picks up the new extension.
+
+The interface is in English; a French translation lives in `po/fr.po`. To add a language, copy `po/trackerwasher@jaz-on.pot` to `po/<lang>.po`.
 
 `glib-compile-schemas` ships with `glib2-devel` (Fedora), `libglib2.0-bin` (Debian, Ubuntu) and `glib2` (Arch). The extension depends on GNOME Shell, not on a distribution: any distro shipping GNOME Shell 50 works. It does nothing on KDE, Xfce or other desktops.
 
