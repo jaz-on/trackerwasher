@@ -20,6 +20,8 @@ gnome-extensions enable trackerwasher@jaz-on
 
 On Wayland, log out and back in first so the Shell picks up the new extension.
 
+`glib-compile-schemas` ships with `glib2-devel` (Fedora), `libglib2.0-bin` (Debian, Ubuntu) and `glib2` (Arch). The extension depends on GNOME Shell, not on a distribution: any distro shipping GNOME Shell 50 works. It does nothing on KDE, Xfce or other desktops.
+
 ## Tests
 
 ```sh
