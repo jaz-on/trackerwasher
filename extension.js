@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
@@ -11,6 +12,8 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {createCleaner} from './lib/clean.js';
 import {isWashable} from './lib/mime.js';
+
+Gio._promisify(Gio.File.prototype, 'load_contents_async', 'load_contents_finish');
 
 const KEYBINDING = 'toggle-washing';
 
@@ -76,18 +79,20 @@ export default class TrackerWasherExtension extends Extension {
         this._icon.opacity = washing ? 255 : 110;
     }
 
-    _loadRules() {
-        const file = this.dir.get_child('data').get_child('clearurls.json');
-        file.load_contents_async(null, (_file, res) => {
-            try {
-                const [, bytes] = file.load_contents_finish(res);
-                const data = JSON.parse(new TextDecoder().decode(bytes));
-                if (this._active)
-                    this._cleaner = createCleaner(data);
-            } catch (e) {
-                console.error(`${this.metadata.name}: per-domain rules not loaded, using the built-in list (${e.message})`);
+    // Reads the bundled per-domain rules: ClearURLs snapshot + our own additions.
+    async _loadRules() {
+        try {
+            const providers = {};
+            for (const name of ['clearurls.json', 'local-rules.json']) {
+                const file = this.dir.get_child('data').get_child(name);
+                const [bytes] = await file.load_contents_async(null);
+                Object.assign(providers, JSON.parse(new TextDecoder().decode(bytes)).providers);
             }
-        });
+            if (this._active)
+                this._cleaner = createCleaner({providers});
+        } catch (e) {
+            console.error(`${this.metadata.name}: per-domain rules not loaded, using the built-in list (${e.message})`);
+        }
     }
 
     _onClipboardChanged() {

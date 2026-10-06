@@ -20,6 +20,7 @@ const CASES = [
     ['setting-on', 'https://example.com/?utm_source=x&id=3', 'https://example.com/?id=3', () => setWashing(true)],
     // Per-domain rules come from data/clearurls.json, loaded asynchronously at enable().
     ['per-domain', 'https://twitter.com/u/status/1?s=20&t=abc&id=3', 'https://twitter.com/u/status/1?id=3'],
+    ['per-domain-local-rules', 'https://www.nytimes.com/a.html?emc=x&nl=y&te=1&id=3', 'https://www.nytimes.com/a.html?id=3'],
     ['per-domain-not-elsewhere', 'https://example.com/?s=20&t=abc', 'https://example.com/?s=20&t=abc'],
     ['ovh-fragment', "https://us.ovh.com/us/order/vps/?v=3#/vps/build?selection=~(flavor~'x)", "https://us.ovh.com/us/order/vps/?v=3#/vps/build?selection=~(flavor~'x)"],
 ];

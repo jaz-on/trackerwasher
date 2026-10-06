@@ -47,7 +47,8 @@ test('per-domain parameters are left alone without the ClearURLs data', () => {
 });
 
 // Per-domain rules, from the bundled ClearURLs snapshot.
-const data = JSON.parse(readFileSync(new URL('../../data/clearurls.json', import.meta.url), 'utf8'));
+const load = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8')).providers;
+const data = {providers: {...load('clearurls.json'), ...load('local-rules.json')}};
 const withRules = createCleaner(data).cleanText;
 
 test('per-domain: Twitter "s" and "t" are stripped on twitter.com only', () => {
@@ -94,4 +95,26 @@ test('isWashable: refuses rich, image and file flavours', () => {
     for (const rich of ['text/html', 'text/rtf', 'application/rtf', 'image/png', 'text/uri-list',
         'x-special/gnome-copied-files', 'application/pdf', 'audio/ogg'])
         assert.ok(!isWashable(['text/plain', rich]), rich);
+});
+
+// Requests from TrackerZapper's issues (#13, #14, #19, #23), the project that inspired this one.
+test('TrackerZapper #14: eBay _trksid', () => {
+    assert.equal(withRules('https://www.ebay.co.uk/itm/Mug-/284485984549?&_trksid=p2056016.m2516.l5255'),
+        'https://www.ebay.co.uk/itm/Mug-/284485984549');
+});
+
+test('TrackerZapper #19: New York Times newsletter parameters', () => {
+    assert.equal(withRules('https://www.nytimes.com/2022/02/03/opinion/a.html?emc=edit_nn_20220203&nl=the-morning&te=1'),
+        'https://www.nytimes.com/2022/02/03/opinion/a.html');
+});
+
+test('TrackerZapper #23: Bloomberg srnd and leadSource', () => {
+    assert.equal(withRules('https://www.bloomberg.com/opinion/articles/2023-06-27/x?srnd=premium&leadSource=reddit_wall'),
+        'https://www.bloomberg.com/opinion/articles/2023-06-27/x');
+});
+
+test('TrackerZapper #13: "s" on twitter.com and x.com only', () => {
+    assert.equal(withRules('https://twitter.com/u/status/1?s=19&lang=en'), 'https://twitter.com/u/status/1?lang=en');
+    assert.equal(withRules('https://x.com/u/status/1?s=20&t=abc'), 'https://x.com/u/status/1');
+    assert.equal(withRules('https://box.com/?s=1&t=2'), 'https://box.com/?s=1&t=2');
 });

@@ -55,7 +55,7 @@ jobs:
           ZIP="trackerwasher@jaz-on-$TAG.zip"
           test -f "$ZIP"
           unzip -l "$ZIP"
-          for f in extension.js metadata.json lib/clean.js lib/mime.js data/clearurls.json data/ClearURLs-LICENSE locale/fr/LC_MESSAGES/trackerwasher@jaz-on.mo; do
+          for f in extension.js metadata.json lib/clean.js lib/mime.js data/clearurls.json data/local-rules.json data/ClearURLs-LICENSE locale/fr/LC_MESSAGES/trackerwasher@jaz-on.mo; do
             unzip -l "$ZIP" | grep -q " $f$" || { echo "::error::$f missing from ZIP"; exit 1; }
           done
           if unzip -l "$ZIP" | grep -qE '\.git|tests/|\.github'; then

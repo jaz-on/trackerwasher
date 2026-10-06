@@ -4,7 +4,7 @@ GNOME Shell extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid
 
 Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example.com/?id=3`. A panel icon has a switch to turn washing off; the choice is remembered between sessions.
 
-Besides a built-in list of generic parameters, it applies per-domain rules from [ClearURLs](https://github.com/ClearURLs/Rules) (for example `s` and `t` on twitter.com, `_trksid` on eBay), bundled as a snapshot in `data/clearurls.json`. A shortcut (`Super+Alt+W` by default) turns washing on and off.
+Besides a built-in list of generic parameters, it applies per-domain rules from [ClearURLs](https://github.com/ClearURLs/Rules) (for example `s` and `t` on twitter.com, `_trksid` on eBay), bundled as a snapshot in `data/clearurls.json`, plus a few of our own in `data/local-rules.json` (x.com, NYT and Bloomberg parameters that people asked TrackerZapper for). A shortcut (`Super+Alt+W` by default) turns washing on and off.
 
 Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Default language is English, French is included. Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
 
