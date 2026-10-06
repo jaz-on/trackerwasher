@@ -2,7 +2,9 @@
 // Run: node --test "tests/unit/*.test.js"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanText, cleanUrl, isTracker} from '../../lib/clean.js';
+import {readFileSync} from 'node:fs';
+import {cleanText, cleanUrl, createCleaner, isTracker} from '../../lib/clean.js';
+import {isWashable} from '../../lib/mime.js';
 
 const cases = [
     ['strips utm and fbclid', 'https://example.com/?utm_source=x&fbclid=abc&id=3', 'https://example.com/?id=3'],
@@ -32,4 +34,60 @@ test('isTracker: exact names and prefixes', () => {
     assert.ok(isTracker('utm_campaign'));
     assert.ok(!isTracker('utm'));
     assert.ok(!isTracker('sr_page'));
+});
+
+test('keeps a "?" inside the fragment untouched (single-page app routes)', () => {
+    const url = 'https://us.ovh.com/us/order/vps/?v=3#/vps/build?selection=~(flavor~\'vps-starter-1-2-20~datacenters~(BHS~1))';
+    assert.equal(cleanText(url), url);
+    assert.equal(cleanText(url.replace('?v=3', '?v=3&utm_source=x')), url);
+});
+
+test('per-domain parameters are left alone without the ClearURLs data', () => {
+    assert.equal(cleanText('https://www.ebay.fr/itm/1?_trksid=p1&id=2'), 'https://www.ebay.fr/itm/1?_trksid=p1&id=2');
+});
+
+// Per-domain rules, from the bundled ClearURLs snapshot.
+const data = JSON.parse(readFileSync(new URL('../../data/clearurls.json', import.meta.url), 'utf8'));
+const withRules = createCleaner(data).cleanText;
+
+test('per-domain: Twitter "s" and "t" are stripped on twitter.com only', () => {
+    assert.equal(withRules('https://twitter.com/u/status/1?s=20&t=abc'), 'https://twitter.com/u/status/1');
+    assert.equal(withRules('https://example.com/?s=search&t=1'), 'https://example.com/?s=search&t=1');
+});
+
+test('per-domain: eBay _trksid', () => {
+    assert.equal(withRules('https://www.ebay.fr/itm/1?_trksid=p1&id=2'), 'https://www.ebay.fr/itm/1?id=2');
+});
+
+test('per-domain: Amazon tracking, keeps the product', () => {
+    assert.equal(
+        withRules('https://www.amazon.fr/dp/B000ABC?pd_rd_r=x&qid=1&language=fr_FR'),
+        'https://www.amazon.fr/dp/B000ABC?language=fr_FR');
+});
+
+test('per-domain rules still keep cid, ref and otc', () => {
+    const u = 'https://example.com/?cid=7&ref=main&otc=1';
+    assert.equal(withRules(u), u);
+});
+
+test('per-domain rules: exceptions are respected (GitHub keeps ref)', () => {
+    const u = 'https://github.com/o/r/blob/main/x?ref=abc';
+    assert.equal(withRules(u), u);
+});
+
+test('invalid provider patterns are skipped, built-in list still works', () => {
+    const bad = createCleaner({providers: {x: {urlPattern: '(', rules: ['('], exceptions: ['(']}}});
+    assert.equal(bad.cleanText('https://example.com/?utm_x=1&id=2'), 'https://example.com/?id=2');
+});
+
+test('isWashable: plain text flavours only', () => {
+    const plain = ['text/plain;charset=utf-8', 'text/plain', 'UTF8_STRING', 'STRING', 'TEXT', 'COMPOUND_TEXT'];
+    assert.ok(isWashable(plain));
+    assert.ok(isWashable([]));
+});
+
+test('isWashable: refuses rich, image and file flavours', () => {
+    for (const rich of ['text/html', 'text/rtf', 'application/rtf', 'image/png', 'text/uri-list',
+        'x-special/gnome-copied-files', 'application/pdf', 'audio/ogg'])
+        assert.ok(!isWashable(['text/plain', rich]), rich);
 });

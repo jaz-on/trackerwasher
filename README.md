@@ -4,11 +4,13 @@ GNOME Shell extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid
 
 Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example.com/?id=3`. A panel icon has a switch to turn washing off; the choice is remembered between sessions.
 
+Besides a built-in list of generic parameters, it applies per-domain rules from [ClearURLs](https://github.com/ClearURLs/Rules) (for example `s` and `t` on twitter.com, `_trksid` on eBay), bundled as a snapshot in `data/clearurls.json`. A shortcut (`Super+Alt+W` by default) turns washing on and off.
+
 Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Default language is English, French is included. Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
 
 ## Privacy
 
-Everything happens locally, inside the Shell. The extension makes no network request, writes no log and stores nothing but one setting (the switch). It reads the clipboard only when it holds text starting with `http`, and rewrites it only when a tracking parameter was actually removed. Images and other content are never touched. Parameters that carry real state (`cid`, `ref`, `reference`…) are kept on purpose.
+Everything happens locally, inside the Shell. The extension makes no network request and stores nothing but its settings (the switch and the shortcut). It logs one error line only if its bundled rules file can't be read. It reads the clipboard only when it holds text starting with `http`, and rewrites it only when a tracking parameter was actually removed. Anything richer than plain text (HTML, RTF, images, files) is left untouched, because rewriting would flatten it. Parameters that carry real state (`cid`, `ref`, `reference`…) are kept on purpose.
 
 ## Install
 
@@ -40,10 +42,14 @@ tests/headless/run.sh                # clipboard round-trip in a throwaway headl
 
 The headless run needs `gnome-shell` and takes about a minute.
 
+## Rules
+
+`scripts/update-rules.sh` refreshes `data/clearurls.json` from ClearURLs/Rules (needs `curl` and `python3`). It keeps only each provider's URL pattern, parameter rules and exceptions, and drops ClearURLs' referral-marketing rules, raw rules, redirections and a couple of overly broad patterns, so that parameters like `ref` stay. The shortcut can be changed with `dconf-editor` (`/org/gnome/shell/extensions/trackerwasher/toggle-washing`).
+
 ## Releases
 
 `scripts/pack.sh` builds `trackerwasher@jaz-on-<version>.zip` from `version-name` in `metadata.json`. On GitHub, Release Drafter keeps a draft release up to date from merged PR labels; when the release is created or edited, a workflow checks that the tag matches `version-name`, runs the unit tests and attaches the zip.
 
 ## License
 
-GPL-2.0-or-later. The list of tracking parameters comes from TrackerZapper (MIT), see [NOTICE](NOTICE).
+GPL-2.0-or-later. The built-in list of tracking parameters comes from TrackerZapper (MIT) and `data/clearurls.json` from ClearURLs/Rules (LGPL-3.0), see [NOTICE](NOTICE).

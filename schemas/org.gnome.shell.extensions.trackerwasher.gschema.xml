@@ -7,5 +7,10 @@
       <summary>Wash copied links</summary>
       <description>When false, copied links are left untouched.</description>
     </key>
+    <key name="toggle-washing" type="as">
+      <default><![CDATA[['<Super><Alt>w']]]></default>
+      <summary>Shortcut to turn washing on or off</summary>
+      <description>Set to an empty list to disable the shortcut.</description>
+    </key>
   </schema>
 </schemalist>

@@ -1,5 +1,11 @@
 TrackerWasher includes data adapted from the following projects.
 
+ClearURLs Rules (data/clearurls.json, per-domain parameter rules)
+https://github.com/ClearURLs/Rules
+Licensed under the GNU Lesser General Public License v3.0, full text in data/ClearURLs-LICENSE.
+The file is a filtered snapshot (see scripts/update-rules.sh); the upstream commit is recorded in it.
+
+
 TrackerZapper (the list of tracking parameters)
 https://github.com/rknightuk/TrackerZapper
 
