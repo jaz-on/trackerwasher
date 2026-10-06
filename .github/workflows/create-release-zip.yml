@@ -1,0 +1,66 @@
+name: Create Release ZIP
+
+on:
+  # No build on a plain tag push: releases are created through Release Drafter.
+  release:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build (e.g. 0.1.0)'
+        required: true
+      keep_draft:
+        description: 'Keep the release as a draft (true) or publish it (false)'
+        required: false
+        default: 'true'
+
+jobs:
+  create-zip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || github.event.inputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # A draft release has no tag yet: build the commit it targets instead.
+          ref: ${{ github.event_name == 'release' && github.event.release.draft && github.event.release.target_commitish || env.TAG }}
+
+      - name: Verify version consistency
+        run: |
+          VERSION=$(python3 -c 'import json; print(json.load(open("metadata.json"))["version-name"])')
+          echo "metadata.json version-name: $VERSION"
+          echo "Tag to build: $TAG"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error::version-name ($VERSION) does not match the tag ($TAG)"
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: node --test "tests/unit/*.test.js"
+
+      - name: Create ZIP
+        run: scripts/pack.sh "$GITHUB_WORKSPACE"
+
+      - name: Check ZIP contents
+        run: |
+          ZIP="trackerwasher@jaz-on-$TAG.zip"
+          test -f "$ZIP"
+          unzip -l "$ZIP"
+          for f in extension.js metadata.json lib/clean.js; do
+            unzip -l "$ZIP" | grep -q " $f$" || { echo "::error::$f missing from ZIP"; exit 1; }
+          done
+          if unzip -l "$ZIP" | grep -qE '\.git|tests/|\.github'; then
+            echo "::error::ZIP contains files that must stay out"
+            exit 1
+          fi
+
+      - name: Upload ZIP to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: trackerwasher@jaz-on-${{ env.TAG }}.zip
+          tag_name: ${{ env.TAG }}
+          draft: ${{ github.event_name == 'release' && github.event.release.draft || (github.event_name == 'workflow_dispatch' && github.event.inputs.keep_draft == 'true') || false }}
+          prerelease: false

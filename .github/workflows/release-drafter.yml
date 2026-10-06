@@ -1,0 +1,22 @@
+name: Release Drafter
+
+# `closed` is omitted on purpose: a merge fires both `pull_request: closed` and `push`,
+# which would create duplicate draft releases. Same setup as jaz-on/french-typo.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  update_release_draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: release-drafter/release-drafter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

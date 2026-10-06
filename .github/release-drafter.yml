@@ -1,0 +1,19 @@
+# No "v" prefix: tags match "version-name" in metadata.json (e.g. 0.1.0).
+name-template: '$RESOLVED_VERSION'
+tag-template: '$RESOLVED_VERSION'
+change-template: '- $TITLE (#$NUMBER) by @$AUTHOR'
+categories:
+  - title: '### Added'
+    labels: ['enhancement']
+  - title: '### Fixed'
+    labels: ['bug']
+  - title: '### Code Quality'
+    labels: ['chore']
+  - title: '### Documentation'
+    labels: ['documentation']
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  **Full Changelog**: $PREVIOUS_TAG...$RESOLVED_VERSION
