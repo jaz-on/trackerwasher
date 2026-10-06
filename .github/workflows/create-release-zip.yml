@@ -44,6 +44,9 @@ jobs:
       - name: Unit tests
         run: node --test "tests/unit/*.test.js"
 
+      - name: Install gettext (msgfmt)
+        run: sudo apt-get install -y --no-install-recommends gettext
+
       - name: Create ZIP
         run: scripts/pack.sh "$GITHUB_WORKSPACE"
 

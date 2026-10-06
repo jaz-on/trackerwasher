@@ -19,5 +19,8 @@ jobs:
           node-version: 22
       - name: Unit tests (URL cleaning)
         run: node --test "tests/unit/*.test.js"
+      - name: Install gettext (msgfmt)
+        run: sudo apt-get install -y --no-install-recommends gettext
+
       - name: Pack the extension
         run: scripts/pack.sh "$RUNNER_TEMP"
