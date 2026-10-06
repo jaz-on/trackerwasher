@@ -7,6 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+glib-compile-schemas "$root/schemas"
 mkdir -p "$tmp/xdg/gnome-shell/extensions" "$tmp/cfg/glib-2.0/settings"
 ln -s "$root" "$tmp/xdg/gnome-shell/extensions/trackerwasher@jaz-on"
 ln -s "$here/tw-test@local" "$tmp/xdg/gnome-shell/extensions/tw-test@local"
