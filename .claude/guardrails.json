@@ -1,0 +1,13 @@
+{
+  "banner": {
+    "title": "trackerwasher",
+    "runtimes": ["node"],
+    "lang": "fr",
+    "commits": 3
+  },
+  "lint": {
+    "rules": [
+      { "match": ["lib/*.js", "tests/unit/*.js", "data/*.json"], "run": "node --test --test-reporter=dot \"tests/unit/*.test.js\"", "requires": "node" }
+    ]
+  }
+}
