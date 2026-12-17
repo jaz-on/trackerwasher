@@ -6,7 +6,7 @@ Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example
 
 Besides a built-in list of generic parameters, it applies per-domain rules from [ClearURLs](https://github.com/ClearURLs/Rules) (for example `s` and `t` on twitter.com, `_trksid` on eBay), bundled as a snapshot in `data/clearurls.json`, plus a few of our own in `data/local-rules.json` (x.com, NYT and Bloomberg parameters that people asked TrackerZapper for). A shortcut (`Super+Alt+W` by default) turns washing on and off.
 
-Targets GNOME Shell 50. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Default language is English, French is included. Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
+Targets GNOME Shell 50 and 51. It watches the clipboard through Mutter's selection API because `wl-paste --watch` doesn't work on GNOME (no `data-control` protocol). Default language is English, French is included. Version 0.1: it passes the headless tests but hasn't had much real-world use yet.
 
 ## Privacy
 
@@ -31,7 +31,7 @@ On Wayland, log out and back in first so the Shell picks up the new extension.
 
 The interface is in English; a French translation lives in `po/fr.po`. To add a language, copy `po/trackerwasher@jaz-on.pot` to `po/<lang>.po`.
 
-`glib-compile-schemas` ships with `glib2-devel` (Fedora), `libglib2.0-bin` (Debian, Ubuntu) and `glib2` (Arch). The extension depends on GNOME Shell, not on a distribution: any distro shipping GNOME Shell 50 works. It does nothing on KDE, Xfce or other desktops.
+`glib-compile-schemas` ships with `glib2-devel` (Fedora), `libglib2.0-bin` (Debian, Ubuntu) and `glib2` (Arch). The extension depends on GNOME Shell, not on a distribution: any distro shipping GNOME Shell 50 or 51 works. It does nothing on KDE, Xfce or other desktops.
 
 ## Tests
 
