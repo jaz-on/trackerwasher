@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## What this is
 
-**`trackerwasher`**: a GNOME Shell 50 extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid`…) from URLs copied to the clipboard. It watches the clipboard through Mutter's selection API (not `wl-paste --watch`, which does not work on GNOME) and rewrites it only when text starting with `http` actually lost a parameter. Everything is local: no network request. `README.md` documents behavior, install and releases.
+**`trackerwasher`**: a GNOME Shell 50 and 51 extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid`…) from URLs copied to the clipboard. It watches the clipboard through Mutter's selection API (not `wl-paste --watch`, which does not work on GNOME) and rewrites it only when text starting with `http` actually lost a parameter. Everything is local: no network request. `README.md` documents behavior, install and releases.
 
 ## Stack
 
