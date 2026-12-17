@@ -118,3 +118,30 @@ test('TrackerZapper #13: "s" on twitter.com and x.com only', () => {
     assert.equal(withRules('https://x.com/u/status/1?s=20&t=abc'), 'https://x.com/u/status/1');
     assert.equal(withRules('https://box.com/?s=1&t=2'), 'https://box.com/?s=1&t=2');
 });
+
+test('#7: punctuation after a link stays with the sentence', () => {
+    assert.equal(cleanText('https://example.com/?id=1&utm_source=x, voir la suite.'), 'https://example.com/?id=1, voir la suite.');
+    assert.equal(cleanText('https://example.com/?utm_source=x). fin'), 'https://example.com/). fin');
+    assert.equal(cleanText('(voir https://example.com/?utm_source=x)'), '(voir https://example.com/)');
+    assert.equal(cleanText('https://example.com/?id=1&utm_source=x!?;:]'), 'https://example.com/?id=1!?;:]');
+});
+
+test('#7: a parenthesis that belongs to the URL is kept', () => {
+    assert.equal(cleanText('https://en.wikipedia.org/wiki/Foo_(bar)?utm_source=x'), 'https://en.wikipedia.org/wiki/Foo_(bar)');
+    assert.equal(cleanText('https://en.wikipedia.org/wiki/Foo_(bar)'), 'https://en.wikipedia.org/wiki/Foo_(bar)');
+    assert.equal(cleanText('https://example.com/?q=a.b&id=1'), 'https://example.com/?q=a.b&id=1');
+});
+
+test('#7: local rules stop at the end of the domain', () => {
+    const c = createCleaner(data);
+    assert.equal(c.cleanText('https://x.company.fr/page?s=42&t=abc'), 'https://x.company.fr/page?s=42&t=abc');
+    assert.equal(c.cleanText('https://xycom.example/a?s=1'), 'https://xycom.example/a?s=1');
+    assert.equal(c.cleanText('https://twitter.community.example/a?s=1'), 'https://twitter.community.example/a?s=1');
+    assert.equal(c.cleanText('https://twitter.com/u/status/1?s=19'), 'https://twitter.com/u/status/1');
+    assert.equal(c.cleanText('https://bloomberg.community.example/a?srnd=1'), 'https://bloomberg.community.example/a?srnd=1');
+    assert.equal(c.cleanText('https://x.com/a/status/1?s=20&t=abc'), 'https://x.com/a/status/1');
+    assert.equal(c.cleanText('https://www.x.com/a?s=20'), 'https://www.x.com/a');
+    assert.equal(c.cleanText('https://x.com:443/a?s=20'), 'https://x.com:443/a');
+    assert.equal(c.cleanText('https://x.com?s=20'), 'https://x.com');
+    assert.equal(c.cleanText('https://www.nytimes.com/2026/a.html?page=2&emc=y'), 'https://www.nytimes.com/2026/a.html?page=2');
+});
