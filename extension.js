@@ -43,7 +43,7 @@ export default class TrackerWasherExtension extends Extension {
         this._settingsChangedId = this._settings.connect('changed::washing', () => this._syncWashing());
         this._syncWashing();
 
-        Main.wm.addKeybinding(KEYBINDING, this._settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.ALL,
+        Main.wm.addKeybinding(KEYBINDING, this._settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
             () => this._settings.set_boolean('washing', !this._settings.get_boolean('washing')));
 
         this._ownerChangedId = this._selection.connect('owner-changed', (_sel, type) => {
