@@ -1,13 +1,14 @@
 name: Create Release ZIP
 
 on:
-  # No build on a plain tag push: releases are created through Release Drafter.
+  # Builds and attaches the zip when a release is published. GitHub sends no
+  # release event for drafts: build a draft with workflow_dispatch instead.
   release:
-    types: [created, edited]
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to build (e.g. 0.1.0)'
+        description: 'Tag to build (e.g. 1.0.0)'
         required: true
       ref:
         description: 'Git ref to build when the tag does not exist yet (draft release), e.g. main'
@@ -69,4 +70,4 @@ jobs:
           files: trackerwasher@jaz-on-${{ env.TAG }}.zip
           tag_name: ${{ env.TAG }}
           draft: ${{ github.event_name == 'release' && github.event.release.draft || (github.event_name == 'workflow_dispatch' && github.event.inputs.keep_draft == 'true') || false }}
-          prerelease: false
+          prerelease: ${{ github.event_name == 'release' && github.event.release.prerelease || false }}

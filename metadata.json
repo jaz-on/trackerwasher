@@ -3,7 +3,7 @@
   "name": "TrackerWasher",
   "description": "Removes tracking parameters (utm_*, fbclid, gclid…) from links you copy.\n\nIt reads the clipboard each time it changes, and rewrites it only when plain text starting with a link loses a tracking parameter. Everything stays on your computer: no network request.\n\nInspired by TrackerZapper by Robb Knight.",
   "shell-version": ["50", "51"],
-  "version-name": "0.1.0",
+  "version-name": "1.0.0",
   "url": "https://github.com/jaz-on/trackerwasher",
   "settings-schema": "org.gnome.shell.extensions.trackerwasher",
   "gettext-domain": "trackerwasher@jaz-on",
