@@ -1,12 +1,17 @@
 # TrackerWasher
 
-GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy. A Linux take on [TrackerZapper](https://github.com/rknightuk/TrackerZapper) by Robb Knight.
+GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy.
 
 Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example.com/?id=3`.
 
+The idea, and the original list of tracking parameters, come from [TrackerZapper](https://github.com/rknightuk/TrackerZapper), a macOS menu bar app by [Robb Knight](https://rknight.me/). TrackerWasher brings it to GNOME on Linux; all credit for the concept is Robb's.
+
+> [!WARNING]
+> **Experimental project.** TrackerWasher is written with the help of AI (Claude), and is also a way for me to learn. I have only tested it for my own use, on Fedora with GNOME. It should work on other Linux distributions running GNOME Shell 50 or 51, but that is untested and comes with no support.
+
 ## Install
 
-Works with GNOME Shell 50 and 51, on any distribution.
+Needs GNOME Shell 50 or 51. Tested on Fedora only.
 
 ```sh
 git clone https://github.com/jaz-on/trackerwasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
