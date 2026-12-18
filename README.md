@@ -15,7 +15,7 @@ The idea, and the original list of tracking parameters, come from [TrackerZapper
 
 ## Install
 
-Needs GNOME Shell 50 or 51. Tested on Fedora only.
+Needs GNOME Shell 49, 50 or 51. Tested on Fedora only.
 
 ```sh
 git clone https://github.com/jaz-on/trackerwasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
