@@ -6,6 +6,10 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 **`trackerwasher`**: a GNOME Shell 50 and 51 extension that strips tracking parameters (`utm_*`, `fbclid`, `gclid`…) from URLs copied to the clipboard. It watches the clipboard through Mutter's selection API (not `wl-paste --watch`, which does not work on GNOME) and rewrites it only when text starting with `http` actually lost a parameter. Everything is local: no network request. `README.md` documents behavior, install and releases.
 
+## Naming
+
+`TrackerWasher` wherever people read the name (README title, `name` in `metadata.json`, extensions.gnome.org, prose). `trackerwasher` for every technical identifier (repo, uuid `trackerwasher@jaz-on`, schema id, gettext domain, URLs). Never `Tracker Washer` or `Trackerwasher`. Decided by Jason on 18 December 2026.
+
 ## Stack
 
 GJS (GNOME JavaScript) for the extension, plain JS in `lib/` that also runs under Node, GSettings schema in `schemas/`, gettext translations in `po/`, bash scripts in `scripts/`. No `package.json`, no dependencies.
