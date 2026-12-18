@@ -1,4 +1,6 @@
-# <img src="icons/trackerwasher.svg" alt="" width="48" align="top"> TrackerWasher
+<p align="center"><img src="icons/trackerwasher.svg" alt="TrackerWasher logo: a washing machine with a link and soap bubbles in its door" width="160"></p>
+
+# TrackerWasher
 
 [![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License](https://img.shields.io/github/license/jaz-on/trackerwasher)](LICENSE)
 
