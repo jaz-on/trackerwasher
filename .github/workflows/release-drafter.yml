@@ -1,13 +1,13 @@
 name: Release Drafter
 
-# `closed` is omitted on purpose: a merge fires both `pull_request: closed` and `push`,
-# which would create duplicate draft releases. Same setup as jaz-on/french-typo.
+# Manual only: run it from the Actions tab (or `gh workflow run release-drafter.yml -f version=X.Y.Z`)
+# when you want a draft for the next release. The version must match "version-name" in metadata.json.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Next version (e.g. 1.0.1), no "v" prefix'
+        required: true
 
 permissions:
   contents: write
@@ -18,5 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: release-drafter/release-drafter@v6
+        with:
+          version: ${{ github.event.inputs.version }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
