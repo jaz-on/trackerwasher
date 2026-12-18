@@ -34,7 +34,7 @@ export default class TrackerWasherExtension extends Extension {
         this._indicator.add_child(this._icon);
 
         // Keep this switch the first menu item: tests/headless toggles it by index.
-        this._toggle = new PopupMenu.PopupSwitchMenuItem(this.gettext('Wash copied links'), true);
+        this._toggle = new PopupMenu.PopupSwitchMenuItem(this.gettext('Remove tracking from links'), true);
         this._toggle.connect('toggled', (_item, state) => this._settings.set_boolean('washing', state));
         this._indicator.menu.addMenuItem(this._toggle);
         Main.panel.addToStatusArea(this.uuid, this._indicator);
