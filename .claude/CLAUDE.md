@@ -35,4 +35,4 @@ scripts/pack.sh <dir>                # build the release zip (needs msgfmt)
 
 ## Git workflow
 
-Default branch: `main`. Private repo, issue-first: open an issue before coding, then a normal (non-draft) PR. Releases go through Release Drafter and `create-release-zip.yml`: never change `version-name` in `metadata.json`, edit release notes or create a tag without Jason's explicit go.
+Default branch: `main`. Public repo: an issue is optional, open a draft PR and mark it ready once tests pass. Write issues, PRs and commit messages in English and keep them short: a few sentences, no section headings unless really needed. Releases go through Release Drafter and `create-release-zip.yml`: immutable releases are off (a tag used by an immutable release can never be reused, which burned `0.1.0`). Never change `version-name` in `metadata.json`, edit release notes or create a tag without Jason's explicit go.

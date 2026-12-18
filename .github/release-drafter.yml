@@ -1,4 +1,4 @@
-# No "v" prefix: tags match "version-name" in metadata.json (e.g. 0.1.0).
+# No "v" prefix: tags match "version-name" in metadata.json (e.g. 1.0.0).
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
 change-template: '- $TITLE (#$NUMBER) by @$AUTHOR'
