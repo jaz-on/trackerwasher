@@ -15,6 +15,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: extension.js:28
-msgid "Wash copied links"
-msgstr "Laver les liens copiés"
+#: extension.js:37
+msgid "Remove tracking from links"
+msgstr "Retirer le pistage de mes liens"

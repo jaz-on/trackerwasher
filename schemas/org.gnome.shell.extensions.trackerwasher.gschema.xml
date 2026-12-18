@@ -4,7 +4,7 @@
           path="/org/gnome/shell/extensions/trackerwasher/">
     <key name="washing" type="b">
       <default>true</default>
-      <summary>Wash copied links</summary>
+      <summary>Remove tracking from links</summary>
       <description>When false, copied links are left untouched.</description>
     </key>
     <key name="toggle-washing" type="as">
