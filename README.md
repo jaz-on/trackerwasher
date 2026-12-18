@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/trackerwasher.svg" alt="TrackerWasher logo: a washing machine with a link and soap bubbles in its door" width="160"></p>
+<p align="center"><img src="icons/trackerwasher.svg?v=machine" alt="TrackerWasher logo: a washing machine with a link and soap bubbles in its door" width="160"></p>
 
 # TrackerWasher
 
