@@ -11,7 +11,7 @@ Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example
 The idea, and the original list of tracking parameters, come from [TrackerZapper](https://github.com/rknightuk/TrackerZapper), a macOS menu bar app by [Robb Knight](https://rknight.me/). TrackerWasher brings it to GNOME on Linux; all credit for the concept is Robb's.
 
 > [!WARNING]
-> **Experimental hobby project.** I'm learning GNOME extension development with it, using AI (Claude) as a learning aid. Tested only on Fedora with GNOME, no support. Forks, issues and pull requests are welcome.
+> **Experimental hobby project.** I'm learning GNOME extension development with it, using AI (Claude) as a learning aid. Tested only on Fedora with GNOME. No heavy support planned, but forks, issues and pull requests are welcome! :)
 
 ## Install
 
