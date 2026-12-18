@@ -1,12 +1,21 @@
+<p align="center"><img src="icons/trackerwasher.svg" alt="TrackerWasher logo: a washing machine with a link and soap bubbles in its door" width="160"></p>
+
 # TrackerWasher
 
-GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy. A Linux take on [TrackerZapper](https://github.com/rknightuk/TrackerZapper) by Robb Knight.
+[![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License](https://img.shields.io/github/license/jaz-on/trackerwasher)](LICENSE)
+
+GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy.
 
 Copy `https://example.com/?utm_source=x&fbclid=abc&id=3`, paste `https://example.com/?id=3`.
 
+The idea, and the original list of tracking parameters, come from [TrackerZapper](https://github.com/rknightuk/TrackerZapper), a macOS menu bar app by [Robb Knight](https://rknight.me/). TrackerWasher brings it to GNOME on Linux; all credit for the concept is Robb's.
+
+> [!WARNING]
+> **Experimental project.** TrackerWasher is written with the help of AI (Claude), and is also a way for me to learn. I have only tested it for my own use, on Fedora with GNOME. It should work on other Linux distributions running GNOME Shell 50 or 51, but that is untested and comes with no support. Feel free to fork it, or to open issues and pull requests if you know the topic and want to help.
+
 ## Install
 
-Works with GNOME Shell 50 and 51, on any distribution.
+Needs GNOME Shell 50 or 51. Tested on Fedora only.
 
 ```sh
 git clone https://github.com/jaz-on/trackerwasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on

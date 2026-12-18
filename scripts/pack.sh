@@ -18,5 +18,5 @@ for po in po/*.po; do
     msgfmt --check -o "locale/$lang/LC_MESSAGES/$uuid.mo" "$po"
 done
 # Schemas ship as XML: extensions.gnome.org compiles them on upload.
-zip -qr "$zip" extension.js metadata.json lib data locale schemas/*.gschema.xml LICENSE NOTICE
+zip -qr "$zip" extension.js metadata.json lib data locale schemas/*.gschema.xml icons/trackerwasher-symbolic.svg LICENSE NOTICE
 echo "$zip"

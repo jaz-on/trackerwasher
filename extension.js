@@ -30,7 +30,10 @@ export default class TrackerWasherExtension extends Extension {
         this._loadRules();
 
         this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
-        this._icon = new St.Icon({icon_name: 'edit-clear-symbolic', style_class: 'system-status-icon'});
+        this._icon = new St.Icon({
+            gicon: new Gio.FileIcon({file: this.dir.get_child('icons').get_child('trackerwasher-symbolic.svg')}),
+            style_class: 'system-status-icon',
+        });
         this._indicator.add_child(this._icon);
 
         // Keep this switch the first menu item: tests/headless toggles it by index.
@@ -43,7 +46,7 @@ export default class TrackerWasherExtension extends Extension {
         this._settingsChangedId = this._settings.connect('changed::washing', () => this._syncWashing());
         this._syncWashing();
 
-        Main.wm.addKeybinding(KEYBINDING, this._settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.ALL,
+        Main.wm.addKeybinding(KEYBINDING, this._settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
             () => this._settings.set_boolean('washing', !this._settings.get_boolean('washing')));
 
         this._ownerChangedId = this._selection.connect('owner-changed', (_sel, type) => {
