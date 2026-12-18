@@ -30,7 +30,10 @@ export default class TrackerWasherExtension extends Extension {
         this._loadRules();
 
         this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
-        this._icon = new St.Icon({icon_name: 'edit-clear-symbolic', style_class: 'system-status-icon'});
+        this._icon = new St.Icon({
+            gicon: new Gio.FileIcon({file: this.dir.get_child('icons').get_child('trackerwasher-symbolic.svg')}),
+            style_class: 'system-status-icon',
+        });
         this._indicator.add_child(this._icon);
 
         // Keep this switch the first menu item: tests/headless toggles it by index.
