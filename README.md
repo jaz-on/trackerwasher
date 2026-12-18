@@ -2,7 +2,7 @@
 
 # TrackerWasher
 
-[![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue)](LICENSE) [![GNOME Extensions](https://img.shields.io/badge/GNOME-Extensions-4a86cf?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/12400/trackerwasher/) [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fextensions.gnome.org%2Fextension-info%2F%3Fuuid%3Dtrackerwasher%40jaz-on&query=%24.downloads&label=downloads)](https://extensions.gnome.org/extension/12400/trackerwasher/)
+[![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue)](LICENSE)
 
 GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy.
 
