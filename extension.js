@@ -66,10 +66,12 @@ export default class TrackerWasherExtension extends Extension {
             this._settings.disconnect(this._settingsChangedId);
             this._settingsChangedId = null;
         }
+        this._toggle?.destroy();
+        this._toggle = null;
+        this._icon?.destroy();
+        this._icon = null;
         this._indicator?.destroy();
         this._indicator = null;
-        this._icon = null;
-        this._toggle = null;
         this._clipboard = null;
         this._selection = null;
         this._settings = null;
