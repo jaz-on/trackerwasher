@@ -17,7 +17,9 @@ The idea, and the original list of tracking parameters, come from [TrackerZapper
 
 Needs GNOME Shell 49, 50 or 51. Tested on Fedora only.
 
-[<img src="https://raw.githubusercontent.com/andyholmes/gnome-shell-extensions-badge/master/get-it-on-ego.svg" alt="Get it on GNOME Extensions" height="100">](https://extensions.gnome.org/extension/12400/trackerwasher/)
+<a href="https://extensions.gnome.org/extension/12400/trackerwasher/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/get-it-on-ego-dark.svg"><img src="docs/get-it-on-ego-light.svg" alt="Get it on GNOME Extensions" height="100"></picture></a>
+
+<sub>Badge: light and dark variants of the official badge, proposed in [jaz-on/gnome-shell-extensions-badge](https://github.com/jaz-on/gnome-shell-extensions-badge) and not yet approved by the GNOME Foundation.</sub>
 
 Or from source:
 
