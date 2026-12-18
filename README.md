@@ -2,7 +2,7 @@
 
 # TrackerWasher
 
-[![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License](https://img.shields.io/github/license/jaz-on/trackerwasher)](LICENSE)
+[![CI](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml/badge.svg)](https://github.com/jaz-on/trackerwasher/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jaz-on/trackerwasher)](https://github.com/jaz-on/trackerwasher/releases/latest) [![License](https://img.shields.io/github/license/jaz-on/trackerwasher)](LICENSE) [![GNOME Extensions](https://img.shields.io/badge/GNOME-Extensions-4a86cf?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/12400/trackerwasher/) [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fextensions.gnome.org%2Fextension-info%2F%3Fuuid%3Dtrackerwasher%40jaz-on&query=%24.downloads&label=downloads)](https://extensions.gnome.org/extension/12400/trackerwasher/)
 
 GNOME Shell extension that removes tracking parameters (`utm_*`, `fbclid`, `gclid`…) from the links you copy.
 
@@ -16,6 +16,10 @@ The idea, and the original list of tracking parameters, come from [TrackerZapper
 ## Install
 
 Needs GNOME Shell 49, 50 or 51. Tested on Fedora only.
+
+[<img src="https://raw.githubusercontent.com/andyholmes/gnome-shell-extensions-badge/master/get-it-on-ego.svg" alt="Get it on GNOME Extensions" height="100">](https://extensions.gnome.org/extension/12400/trackerwasher/)
+
+Or from source:
 
 ```sh
 git clone https://github.com/jaz-on/trackerwasher.git ~/.local/share/gnome-shell/extensions/trackerwasher@jaz-on
