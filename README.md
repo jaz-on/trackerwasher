@@ -19,7 +19,8 @@ Needs GNOME Shell 49, 50 or 51. Tested on Fedora only.
 
 <a href="https://extensions.gnome.org/extension/12400/trackerwasher/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/get-it-on-ego-dark.svg"><img src="docs/get-it-on-ego-light.svg" alt="Get it on GNOME Extensions" height="100"></picture></a>
 
-<sub>Badge: light and dark variants of the official badge, proposed in [jaz-on/gnome-shell-extensions-badge](https://github.com/jaz-on/gnome-shell-extensions-badge) and not yet approved by the GNOME Foundation.</sub>
+> [!NOTE]
+> This badge switches between light and dark with your GitHub theme. Both variants are proposed in [jaz-on/gnome-shell-extensions-badge](https://github.com/jaz-on/gnome-shell-extensions-badge) and not yet approved by the GNOME Foundation.
 
 Or from source:
 
