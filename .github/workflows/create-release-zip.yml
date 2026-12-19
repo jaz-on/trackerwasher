@@ -27,7 +27,7 @@ jobs:
       TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || github.event.inputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           # A draft release has no tag yet: build the commit it targets instead.
           ref: ${{ github.event_name == 'release' && github.event.release.draft && github.event.release.target_commitish || github.event.inputs.ref || env.TAG }}
