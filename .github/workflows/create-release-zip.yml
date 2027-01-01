@@ -65,7 +65,7 @@ jobs:
           fi
 
       - name: Upload ZIP to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: trackerwasher@jaz-on-${{ env.TAG }}.zip
           tag_name: ${{ env.TAG }}
